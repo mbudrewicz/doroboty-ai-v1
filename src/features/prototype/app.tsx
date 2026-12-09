@@ -17,6 +17,10 @@ import {
 import { EmployerJobs, EmployerJobEditor, CompanyEditor } from "./employer";
 import { SettingsPage, PrivacyPage } from "./settings";
 import { CasePage } from "./case";
+import {
+  comparisonPath,
+  RecruiterComparisonPrototype,
+} from "@/features/recruiter-comparison/prototype";
 function AppRoutes() {
   return (
     <Routes>
@@ -122,6 +126,14 @@ function AppRoutes() {
           element={
             <RequireRole role="employer">
               <ApplicationsPage employer />
+            </RequireRole>
+          }
+        />
+        <Route
+          path={comparisonPath}
+          element={
+            <RequireRole role="employer">
+              <RecruiterComparisonPrototype />
             </RequireRole>
           }
         />

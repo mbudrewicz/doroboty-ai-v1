@@ -9,6 +9,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { JobCard } from "@/features/jobs/job-card";
 import { ApplicationOfferPreview } from "@/features/jobs/application-offer-preview";
+import { comparisonPath } from "@/features/recruiter-comparison/prototype";
+import { cn } from "@/lib/utils";
 import { usePrototype } from "./store";
 import {
   currentPerson,
@@ -562,6 +564,16 @@ export function ApplicationsPage({ employer = false }: { employer?: boolean }) {
   return (
     <>
       <PageTitle>{employer ? "Kandydaci" : "Moje aplikacje"}</PageTitle>
+      {employer && (
+        <div className="mb-5">
+          <Link
+            className={cn(buttonVariants({ variant: "outline" }), "text-center whitespace-normal")}
+            to={comparisonPath}
+          >
+            Porównanie z ofertą Lead · prototyp
+          </Link>
+        </div>
+      )}
       {params.has("wyslano") && (
         <Notice>
           <CheckCircle2 className="inline size-5" /> Aplikacja została wysłana.

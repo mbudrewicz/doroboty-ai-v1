@@ -16,6 +16,7 @@ export function CvAttachment({
   preview = false,
   contextLabel = "CV z momentu aplikowania",
   previewControl,
+  textDownloadFilename,
 }: {
   candidateId: string;
   fallbackText: string;
@@ -23,21 +24,40 @@ export function CvAttachment({
   preview?: boolean;
   contextLabel?: string;
   previewControl?: ReactNode;
+  textDownloadFilename?: string;
 }) {
   const filename = candidateFiles.get(candidateId);
   const source = people.find((person) => person.id === candidateId);
   // An imported custom CV must not be presented as a different prepared PDF.
   if (!filename || source?.cv !== fallbackText)
-    return preview || layout === "row" ? (
+    return preview || layout === "row" || textDownloadFilename ? (
       <div className="cv-attachment">
         <div className="cv-file-row">
           <FileText aria-hidden="true" size={24} />
           <div className="cv-file-description">
-            <strong>Zapisana treść CV</strong>
-            <span>{contextLabel}</span>
+            <strong>{textDownloadFilename ?? "Zapisana treść CV"}</strong>
+            <span>{textDownloadFilename ? `${contextLabel} · TXT` : contextLabel}</span>
           </div>
+          {textDownloadFilename && (
+            <div className="flex flex-wrap gap-3">
+              <a
+                href={`data:text/plain;charset=utf-8,${encodeURIComponent(fallbackText)}`}
+                download={textDownloadFilename}
+                className={buttonVariants({ variant: "outline", size: "sm" })}
+              >
+                Pobierz CV
+              </a>
+              {previewControl}
+            </div>
+          )}
         </div>
-        <p className="cv-text whitespace-pre-wrap text-sm leading-relaxed">{fallbackText}</p>
+        <p
+          id={textDownloadFilename ? `cv-text-${candidateId}` : undefined}
+          hidden={Boolean(textDownloadFilename && !preview)}
+          className="cv-text whitespace-pre-wrap text-sm leading-relaxed"
+        >
+          {fallbackText}
+        </p>
       </div>
     ) : (
       <p className="whitespace-pre-wrap text-sm leading-relaxed">{fallbackText}</p>

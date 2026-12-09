@@ -28,10 +28,12 @@ Owner: [cv-attachment.tsx](../../src/features/prototype/cv-attachment.tsx).
 | fallbackText   | Required full saved CV text; compare this snapshot with the fixture before choosing a prepared PDF. |
 | layout         | `stack` (default) or `row`; both preserve the existing file actions.                                |
 | preview        | Boolean, default false; embed the matching local PDF, otherwise render the complete custom text.    |
-| previewControl | Optional React node alongside prepared PDF file actions; ignored for custom text CVs.               |
+| previewControl | Optional React node alongside prepared PDF or opt-in TXT file actions.                              |
 | contextLabel   | Defaults to “CV z momentu aplikowania”; editable application uses “CV z Twojego profilu”.           |
 
 CvAttachment's `layout="row"` supplies an unboxed icon, filename/context and existing local open/download links. Default `layout="stack"` preserves profile and submitted candidate-detail consumers; the editable application form uses the row composition. `contextLabel` describes the attachment context (default: submitted snapshot; the application form uses “CV z Twojego profilu”). Row-mode custom CVs retain their complete saved text. `preview` adds a titled, framed native PDF iframe beneath the file row, using the exact same local snapshot URL as the file links. Mount this composition inside the CV panel, not the persistent attachment slot: the Answer panel has no CV controls or viewer. Keep open/download links available when the browser cannot display an embedded PDF. No PDF parsing, remote viewer or dependency is added. Only a matching immutable fixture snapshot gets its prepared PDF; custom text snapshots with preview enabled get an explicit text descriptor and their complete text instead of an iframe. Never label a mismatched prepared PDF as the submitted CV.
+
+For the synthetic comparison cases, `textDownloadFilename` opts into a TXT attachment row for the supplied fallback snapshot. This mode exposes the supplied `previewControl` and uses `preview` to show the same text inline. The controlled text region has ID `cv-text-${candidateId}`. Existing text consumers retain their always-visible fallback layout.
 
 ## ProcessTimeline
 
